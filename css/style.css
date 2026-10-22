@@ -17,7 +17,9 @@
 }
 
 /* Reset and Base Styles */
-* {
+*,
+*::before,
+*::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
@@ -70,7 +72,7 @@ a {
     transition: opacity 0.3s;
 }
 
-a:hover {
+a:hover:not(.btn) {
     opacity: 0.7;
 }
 
@@ -155,20 +157,22 @@ nav a {
     align-items: center;
     justify-content: center;
     overflow: hidden;
-    margin-top: 0;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
 }
 
 /* Hero Background Images - Page Specific */
 .hero.hero-top {
-    background: url('../images/top-banner.jpg') center/cover no-repeat;
+    background-image: url('../images/top-banner.jpg');
 }
 
 .hero.hero-works {
-    background: url('../images/works-skills-banner.jpg') center/cover no-repeat;
+    background-image: url('../images/works-skills-banner.jpg');
 }
 
 .hero.hero-aws {
-    background: url('../images/aws-projects-banner.jpg') center/cover no-repeat;
+    background-image: url('../images/aws-projects-banner.jpg');
 }
 
 .hero::before {
@@ -232,6 +236,13 @@ nav a {
     padding: 40px 20px;
 }
 
+/* Shared Section Heading Base */
+.section-title,
+:is(.about-text, .learning-section, .certifications-section, .work-item, .other-works) h2 {
+    font-size: 1.75rem;
+    color: var(--color-green-dark);
+}
+
 /* About Section */
 .about-content {
     max-width: var(--max-width);
@@ -254,8 +265,6 @@ nav a {
 }
 
 .about-text h2 {
-    font-size: 1.75rem;
-    color: var(--color-green-dark);
     margin-bottom: 30px;
     padding-bottom: 15px;
     border-bottom: 2px solid var(--color-green-main);
@@ -270,7 +279,6 @@ nav a {
 }
 
 .about-text p {
-    line-height: 1.8;
     margin-bottom: 15px;
 }
 
@@ -281,10 +289,23 @@ nav a {
     transition: opacity 0.3s;
 }
 
+/* Zenn logo is wider — target by aria-label so ordering is irrelevant */
+.social-links a[aria-label="Zenn"],
+.footer-social-links a[aria-label="Zenn"] {
+    width: 80px;
+}
+
+/* DevelopersIO logo has a ~4:1 aspect ratio — give it enough width to render at full icon height */
+.social-links a[aria-label="DevelopersIO"] {
+    width: 160px;
+}
+
+.footer-social-links a[aria-label="DevelopersIO"] {
+    width: 120px;
+}
+
 .social-links a:last-child,
 .footer-social-links a:last-child {
-    width: 80px;
-    /* Zenn logo */
     margin-right: 0;
 }
 
@@ -305,17 +326,20 @@ nav a {
     margin-right: 10px;
 }
 
+/* Shared Textured Section Background */
+.works,
+.other-works {
+    background: url('../images/about-banner.jpg') center/cover no-repeat;
+    position: relative;
+}
+
 /* Works Section */
 .works {
-    background: url('../images/about-banner.jpg') center/cover no-repeat;
     padding: 60px 20px;
-    position: relative;
 }
 
 .section-title {
     text-align: center;
-    font-size: 1.75rem;
-    color: var(--color-green-dark);
     margin-bottom: 15px;
 }
 
@@ -339,7 +363,6 @@ nav a {
 
 .btn:hover {
     background-color: var(--color-green-hover);
-    opacity: 1;
 }
 
 .btn-center {
@@ -351,7 +374,6 @@ nav a {
 .aws-intro {
     margin-bottom: 60px;
     text-align: left;
-    line-height: 1.8;
 }
 
 .project-item {
@@ -374,7 +396,6 @@ nav a {
 }
 
 .project-text p {
-    line-height: 1.8;
     margin-bottom: 20px;
 }
 
@@ -415,8 +436,6 @@ nav a {
 
 /* Learning Section */
 .learning-section h2 {
-    font-size: 1.75rem;
-    color: var(--color-green-dark);
     margin-bottom: 10px;
 }
 
@@ -426,7 +445,6 @@ nav a {
 }
 
 .learning-section .mentor-info {
-    line-height: 1.8;
     margin-bottom: 30px;
 }
 
@@ -459,8 +477,6 @@ nav a {
 
 /* Certifications Section */
 .certifications-section h2 {
-    font-size: 1.75rem;
-    color: var(--color-green-dark);
     margin-bottom: 30px;
 }
 
@@ -493,8 +509,6 @@ nav a {
 }
 
 .work-item h2 {
-    font-size: 1.75rem;
-    color: var(--color-green-dark);
     margin-bottom: 10px;
 }
 
@@ -520,25 +534,17 @@ nav a {
     vertical-align: top;
 }
 
-.work-info-table td {
-    line-height: 1.8;
-}
-
 .work-info-table td ol {
     padding: 0 20px;
 }
 
 /* Other Works Section */
 .other-works {
-    background: url('../images/about-banner.jpg') center/cover no-repeat;
     padding: 40px 20px;
-    position: relative;
 }
 
 .other-works h2 {
     text-align: center;
-    font-size: 1.75rem;
-    color: var(--color-green-dark);
     margin-bottom: 40px;
 }
 
@@ -558,7 +564,6 @@ nav a {
 }
 
 .other-work-item p {
-    line-height: 1.8;
     color: var(--color-text-muted);
 }
 
@@ -589,10 +594,6 @@ footer {
     height: 40px;
     width: auto;
     max-width: 200px;
-}
-
-.footer-social-links {
-    margin: 0;
 }
 
 .footer-social-links a {
@@ -718,14 +719,9 @@ footer {
         max-width: 140px;
     }
 
-    /* トップページのヒーローコンテンツのフォントサイズを拡大 */
+    /* トップページのヒーローは文字詰めと段落サイズのみ個別調整 */
     .hero.hero-top h1 {
-        font-size: 2.5rem;
         letter-spacing: 2px;
-    }
-
-    .hero.hero-top h1 .small {
-        font-size: 0.35em;
     }
 
     .hero.hero-top p {
@@ -747,11 +743,7 @@ footer {
     }
 
     .section-title,
-    .about-text h2,
-    .work-item h2,
-    .other-works h2,
-    .learning-section h2,
-    .certifications-section h2 {
+    :is(.about-text, .work-item, .other-works, .learning-section, .certifications-section) h2 {
         font-size: 1.5rem;
     }
 
@@ -793,8 +785,24 @@ footer {
         font-size: 1rem;
     }
 
+    .certifications-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+        justify-items: center;
+    }
+
+    .certification-item {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+    }
+
     .certification-item img {
-        width: 80px;
-        height: 80px;
+        width: 100%;
+        max-width: 110px;
+        height: auto;
+        aspect-ratio: 1;
+        object-fit: contain;
     }
 }
