@@ -29,3 +29,8 @@ jobs:
             --exclude "*.md" \
             --size-only \
             --delete
+      - name: Invalidate CloudFront cache
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id E3JFWA07PY93BM \
+            --paths "/*"
