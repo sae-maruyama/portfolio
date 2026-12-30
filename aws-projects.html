@@ -69,6 +69,7 @@
             <div class="container">
                 <h2 id="aws-projects-heading" class="sr-only">制作物一覧</h2>
 
+                <div class="project-grid">
                 <div class="project-item">
                     <div class="project-text">
                         <h3>AWS サーバーレス お問い合わせフォーム</h3>
@@ -76,14 +77,13 @@
                             セットアップ手順に加え、CORS や CSP などセキュリティ対応もREADME に記載しています。</p>
                         <div>
                             <a href="https://github.com/sae-maruyama/aws-inquiry-form" target="_blank"
-                                rel="noopener noreferrer" class="btn">GitHubを見る</a>
+                                rel="noopener noreferrer" class="text-link">GitHubを見る</a>
                         </div>
                     </div>
                     <div class="project-image">
                         <img src="images/inquiryform-handson.png" alt="AWS サーバーレス構成図">
                     </div>
                 </div>
-
                 <div class="project-item">
                     <div class="project-text">
                         <h3>独自のRAGを用いたチャットボットの構築</h3>
@@ -92,14 +92,13 @@
                             READMEには構成図、前提条件、設定手順、CSPや文字数制限などのトラブルシューティングも記載しています。</p>
                         <div>
                             <a href="https://github.com/sae-maruyama/aws-chatbot-handson" target="_blank"
-                                rel="noopener noreferrer" class="btn">GitHubを見る</a>
+                                rel="noopener noreferrer" class="text-link">GitHubを見る</a>
                         </div>
                     </div>
                     <div class="project-image">
                         <img src="images/chatbot-handson.png" alt="チャットボット構成図">
                     </div>
                 </div>
-
                 <div class="project-item">
                     <div class="project-text">
                         <h3>Terraform によるサーバーレス API 構築</h3>
@@ -108,14 +107,13 @@
                             tfstate を S3 バックエンドに設定する構成にしています。</p>
                         <div>
                             <a href="https://github.com/sae-maruyama/terraform-project-5" target="_blank"
-                                rel="noopener noreferrer" class="btn">GitHubを見る</a>
+                                rel="noopener noreferrer" class="text-link">GitHubを見る</a>
                         </div>
                     </div>
                     <div class="project-image">
                         <img src="images/terraform-handson.png" alt="Terraform構成図">
                     </div>
                 </div>
-
                 <div class="project-item">
                     <div class="project-text">
                         <h3>問い合わせ自動応答ワークフローを Step Functionsで構築</h3>
@@ -124,12 +122,13 @@
                             各 Lambda に環境変数を設定し、Bedrock連携による自然言語応答を実装しました。</p>
                         <div>
                             <a href="https://github.com/sae-maruyama/aws-stepfunctions-handson" target="_blank"
-                                rel="noopener noreferrer" class="btn">GitHubを見る</a>
+                                rel="noopener noreferrer" class="text-link">GitHubを見る</a>
                         </div>
                     </div>
                     <div class="project-image">
                         <img src="images/stepfunctions-handson.png" alt="Step Functions構成図">
                     </div>
+                </div>
                 </div>
             </div>
         </section>
@@ -137,7 +136,7 @@
         <section class="learning-section" aria-labelledby="learning-heading">
             <div class="container">
                 <h2 id="learning-heading">CloudTech Academyでの学習内容</h2>
-                <p class="period">（2025/5～2025/11）</p>
+                <p class="period">2025.05～2025.11</p>
                 <p class="mentor-info">ばーやん（<a href="https://x.com/baayan_public" target="_blank"
                         rel="noopener noreferrer">@baayan_public</a>）さんにメンターに付いていただき学習しました。各回課題を提出し、ハンズオン実践のレビューをいただきました。
                 </p>
@@ -193,29 +192,43 @@
         <section class="certifications-section" aria-labelledby="certs-heading">
             <div class="container">
                 <h2 id="certs-heading">AWS 関係の取得資格</h2>
-                <div class="certifications-grid">
-                    <div class="certification-item">
-                        <img src="images/SAA-badge.jpg" alt="AWS SAA認定バッジ">
-                    </div>
-                    <div class="certification-item">
-                        <img src="images/SAP-badge.jpg" alt="AWS SAP認定バッジ">
-                    </div>
-                    <div class="certification-item">
-                        <img src="images/DVA-badge.jpg" alt="AWS DVA認定バッジ">
-                    </div>
-                    <div class="certification-item">
-                        <img src="images/SOA-badge.jpg" alt="AWS SOA認定バッジ">
-                    </div>
-                    <div class="certification-item">
-                        <img src="images/DOP-badge.jpg" alt="AWS DOP認定バッジ">
-                    </div>
-                    <div class="certification-item">
-                        <img src="images/SCS-badge.jpg" alt="AWS SCS認定バッジ">
-                    </div>
-                    <div class="certification-item">
-                        <img src="images/CCVD-F-badge.png" alt="Claude CCVD-F認定バッジ">
-                    </div>
-                </div>
+                <ul class="certifications-grid">
+                    <li>
+                        <img src="images/SAA-badge.jpg" alt="AWS SAA認定バッジ" width="300" height="300">
+                        <span class="cert-name">AWS SAA</span>
+                        <span class="cert-date">2025.11</span>
+                    </li>
+                    <li>
+                        <img src="images/SAP-badge.jpg" alt="AWS SAP認定バッジ" width="300" height="300">
+                        <span class="cert-name">AWS SAP</span>
+                        <span class="cert-date">2025.11</span>
+                    </li>
+                    <li>
+                        <img src="images/DVA-badge.jpg" alt="AWS DVA認定バッジ" width="300" height="300">
+                        <span class="cert-name">AWS DVA</span>
+                        <span class="cert-date">2026.04</span>
+                    </li>
+                    <li>
+                        <img src="images/SOA-badge.jpg" alt="AWS SOA認定バッジ" width="300" height="300">
+                        <span class="cert-name">AWS SOA</span>
+                        <span class="cert-date">2026.06</span>
+                    </li>
+                    <li>
+                        <img src="images/DOP-badge.jpg" alt="AWS DOP認定バッジ" width="300" height="300">
+                        <span class="cert-name">AWS DOP</span>
+                        <span class="cert-date">2026.08</span>
+                    </li>
+                    <li>
+                        <img src="images/SCS-badge.jpg" alt="AWS SCS認定バッジ" width="300" height="300">
+                        <span class="cert-name">AWS SCS</span>
+                        <span class="cert-date">2026.10</span>
+                    </li>
+                    <li>
+                        <img src="images/CCVD-F-badge.png" alt="Claude CCVD-F認定バッジ" width="300" height="300">
+                        <span class="cert-name">Claude CCVD-F</span>
+                        <span class="cert-date">2026.11</span>
+                    </li>
+                </ul>
             </div>
         </section>
     </main>
