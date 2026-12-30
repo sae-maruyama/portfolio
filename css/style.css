@@ -424,10 +424,6 @@ header nav a[aria-current] {
     line-height: 1.5;
 }
 
-.work-list-title .award {
-    margin-left: 8px;
-}
-
 /* Buttons and links */
 .btn {
     display: inline-flex;
@@ -461,8 +457,12 @@ header nav a[aria-current] {
 
 /* AWS Section */
 .aws-intro {
-    max-width: 780px;
     margin-bottom: 44px;
+}
+
+/* 改行は HTML の <wbr> の位置（文節の切れ目）だけで行う */
+.aws-intro p {
+    word-break: keep-all;
 }
 
 .project-grid {
@@ -605,25 +605,15 @@ header nav a[aria-current] {
     padding: 48px 40px 0;
 }
 
-.work-index {
-    padding-bottom: 48px;
-}
-
-.work-index ul {
-    list-style: none;
-}
-
-.work-index a {
-    display: inline-block;
-    padding: 9px 0;
-    font-size: 1rem;
-    line-height: 1.6;
-}
-
 .work-item {
     padding: 64px 0;
     border-top: 1px solid var(--color-line);
     scroll-margin-top: 64px;
+}
+
+.work-item:first-child {
+    padding-top: 16px;
+    border-top: 0;
 }
 
 .work-period {
@@ -916,10 +906,6 @@ footer {
 
     .work-list-period {
         grid-column: 1 / -1;
-    }
-
-    .work-list-title .award {
-        margin-left: 0;
     }
 
     .btn {
