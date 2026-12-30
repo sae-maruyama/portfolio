@@ -260,6 +260,47 @@
                     </table>
                 </div>
 
+                <div class="work-item">
+                    <h2>ミネラルウォーターのラベル収集・記事サイト「みずのほんだな」</h2>
+                    <p class="work-period">（2026年度～現在）</p>
+                    <table class="work-info-table">
+                        <tbody>
+                            <tr>
+                                <th scope="row">概要</th>
+                                <td>収集したミネラルウォーターのラベルをデータとして記録・公開する、個人運営のWebサイトを企画・構築しました。採水地や硬度、栄養成分などのラベル記載情報を、キーワード検索や並べ替えで見比べることができます。約750枚の収集ラベルを順次登録予定で、水に関する記事も掲載します。<br>
+                                    <a href="https://mizunohondana.com" target="_blank" rel="noopener noreferrer">https://mizunohondana.com</a>
+                                </td>
+                            </tr>
+                            <tr>
+                                <th scope="row">クライアント</th>
+                                <td>個人開発</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">技術・環境</th>
+                                <td>Astro、TypeScript、HTML、CSS、Cloudflare(Workers、Email Service、Turnstile、DNS)、GitHub、Googleタグマネージャー、GA4、Claude</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">自身の役割<br>(ポジション・関与範囲)</th>
+                                <td>企画、要件定義、デザインの方向性の決定、データ項目の設計、ドメイン・DNS・Cloudflareの設定、コンテンツ制作、公開後の運用を担当しています。実装にはAIエージェントを活用し、要件や修正点を具体的に指示したうえで、実際の画面を確認しながら改善を重ねました。
+                                </td>
+                            </tr>
+                            <tr>
+                                <th scope="row">工夫した点と成果</th>
+                                <td>
+                                    <ol>
+                                        <li>常時稼働するサーバーを持たない静的サイト構成を採用し、運用の負担を抑えました。ラベルや記事のファイルを追加してGitHubへプッシュすると、自動でサイトに反映される構成にしています。
+                                        </li>
+                                        <li>ユニバーサルデザインを前提に、スマートフォンからPCまでの各画面幅と、ダークモードに対応しました。硬度の高さを水槽の水位で表すなど、数値を直感的に見比べられる表現を取り入れました。
+                                        </li>
+                                        <li>お問い合わせページにはアクセス解析タグを設置せず、入力された個人情報が解析ツールに送信されない構成としました。
+                                        </li>
+                                    </ol>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
             </div>
         </section>
 
